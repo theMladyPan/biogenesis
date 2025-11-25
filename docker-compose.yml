@@ -1,0 +1,8 @@
+services:
+  biogenesis:
+    build: .
+    container_name: biogenesis
+    ports:
+      - "80:80"
+    restart: unless-stopped
+    image: biogenesis:latest

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioGenesis 2.0 - Evolved</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <canvas id="simCanvas"></canvas>
+
+    <div class="ui-panel">
+        <h1>BioGenesis <small>2.0</small></h1>
+        
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="label">Organisms</div>
+                <div class="value" id="org-count">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="label">Total Cells</div>
+                <div class="value" id="cell-count">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="label">FPS</div>
+                <div class="value" id="fps-display">0</div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label>Sim Speed</label>
+                <input type="range" id="speed-slider" min="0" max="4" step="0.1" value="1">
+            </div>
+            <div class="control-group">
+                <label>Synergy Strength</label>
+                <input type="range" id="synergy-slider" min="0" max="3" step="0.1" value="1.0">
+            </div>
+            <div class="control-group">
+                <label>Fluid Viscosity</label>
+                <input type="range" id="viscosity-slider" min="0.80" max="0.99" step="0.01" value="0.90">
+            </div>
+            <div class="control-group">
+                <label>Global Attraction</label>
+                <input type="range" id="gravity-slider" min="0" max="3" step="0.1" value="1">
+            </div>
+             <div class="control-group">
+                <label>Food Density</label>
+                <input type="range" id="food-slider" min="50" max="500" step="10" value="200">
+            </div>
+            <div class="control-group">
+                <label>Food Energy</label>
+                <input type="range" id="food-energy-slider" min="10" max="100" step="5" value="30">
+            </div>
+            <div class="control-group">
+                <label>Metabolic Cost</label>
+                <input type="range" id="efficiency-slider" min="0.1" max="2.0" step="0.1" value="1.0">
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button id="btn-reset" class="primary">Extinction / Reseed</button>
+            <button id="btn-pause">Pause</button>
+            <button id="btn-help" class="secondary">Help / Rules</button>
+        </div>
+        
+        <div class="legend-compact">
+            <span style="color:#607d8b">■ Bone</span>
+            <span style="color:#4facfe">■ Mover</span>
+            <span style="color:#fa709a">■ Predator</span>
+            <span style="color:#43e97b">■ Feeder</span>
+            <span style="color:#f6d365">■ Gen</span>
+            <span style="color:#e0e0e0">■ Lipid</span>
+            <span style="color:#FFD700">■ Neuron</span>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="help-modal" class="modal hidden">
+        <div class="modal-content">
+            <span id="close-help" class="close">&times;</span>
+            <h2>BioGenesis Simulation Guide</h2>
+            
+            <div class="modal-section">
+                <h3>Core Mechanics</h3>
+                <p><strong>Organisms:</strong> Life exists as multicellular organisms sharing a single energy pool. If energy hits 0, the organism dies.</p>
+                <p><strong>Energy:</strong> Consumed by movement and existing (metabolism). Gained by eating food or active Generators. Stored in Lipids.</p>
+                <p><strong>Reproduction:</strong> Healthy organisms (high energy) bud new cells. They split into two if a physical bond breaks.</p>
+                <p><strong>Merging:</strong> Compatible cells (Lipids, Structure) can merge separate organisms into one larger entity upon collision.</p>
+            </div>
+
+            <div class="modal-section">
+                <h3>Cell Types</h3>
+                <ul>
+                    <li><span style="color:#FFD700">● Neuron (Brain):</span> Enables complex behavior (Hunting, Foraging, Expansion). Without it, organisms are mindless.</li>
+                    <li><span style="color:#e0e0e0">● Lipid (Battery):</span> Stores massive energy. Acts as a universal connector/glue.</li>
+                    <li><span style="color:#4facfe">● Mover (Legs):</span> Provides thrust. Consumes energy to move. Controlled by Neurons.</li>
+                    <li><span style="color:#43e97b">● Feeder (Mouth):</span> Efficently eats food particles.</li>
+                    <li><span style="color:#f6d365">● Generator (Power):</span> Passive energy generation. Boosted by Neurons.</li>
+                    <li><span style="color:#fa709a">● Predator (Weapon):</span> Damages other organisms on contact. Feeds on damage dealt.</li>
+                    <li><span style="color:#f093fb">● Structural (Bone):</span> High health, rigid bonds. Forms the chassis.</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>Synergies & Strategies</h3>
+                <p><strong>Synapse Overdrive:</strong> Neuron + Generator = Massive energy boost.</p>
+                <p><strong>Iron Maiden:</strong> Predator + Structure = Spiked armor that reflects damage.</p>
+                <p><strong>Interceptor:</strong> Neuron + Mover + Predator = Active hunting of other organisms.</p>
+                <p><strong>Forager:</strong> Neuron + Mover + Feeder = Auto-detects and seeks food from long range.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Order Matters -->
+    <script src="js/vector.js"></script>
+    <script src="js/spatial.js"></script>
+    <script src="js/cell.js"></script>
+    <script src="js/organism.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
